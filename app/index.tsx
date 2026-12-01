@@ -1,13 +1,44 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View, Image } from 'react-native'
 import React from 'react'
+
+// import test from '../assets/img/test.jpg'
 
 export default function Home() {
   return (
-    <View>
-      <Text>index</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>idk what to put here</Text>
+
+      <Text style={styles.subtitle}>so here's something ig</Text>
+
+      <Image style={styles.meme} source={require('../assets/img/test.jpg')}/>
     </View>
   )
 }
 
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  container:{
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 40
+  },
+   
+  title:{
+    fontSize: 40,
+    fontWeight: 'bold',
+    textAlign: 'center'
+  },
+
+  subtitle:{
+    margin: 10,
+    fontSize: 20,
+    textAlign: 'center'
+  },
+
+  meme: {
+    width: '90%',
+    height: undefined,
+    aspectRatio: 745/644
+  }
+})
