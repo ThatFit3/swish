@@ -1,7 +1,5 @@
 import { StyleSheet, Text, View, Image } from 'react-native'
-import React from 'react'
-
-// import test from '../assets/img/test.jpg'
+import { Link } from 'expo-router'
 
 export default function Home() {
   return (
@@ -11,6 +9,8 @@ export default function Home() {
       <Text style={styles.subtitle}>so here's something ig</Text>
 
       <Image style={styles.meme} source={require('../assets/img/test.jpg')}/>
+
+      <Link href="/add_task" style={styles.subtitle}>About page</Link>
     </View>
   )
 }
