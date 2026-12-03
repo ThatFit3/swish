@@ -1,4 +1,4 @@
-export const Colors = {
+const Colors = {
     primary : '#00B4D8',
     warning: '#d81d00',
 
@@ -13,3 +13,5 @@ export const Colors = {
     }
 
 }
+
+export default Colors

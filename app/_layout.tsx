@@ -1,6 +1,6 @@
 import { Text, StyleSheet, View, useColorScheme } from 'react-native'
 import { Slot, Stack } from 'expo-router'
-import {Colors} from '../constants/Colors'
+import Colors from '../constants/Colors'
 import { StatusBar } from 'expo-status-bar'
 
 export default function RootLayout() {

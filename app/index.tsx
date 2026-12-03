@@ -1,17 +1,23 @@
 import { StyleSheet, Text, View, Image } from 'react-native'
-import { Link } from 'expo-router'
+import { useRouter } from 'expo-router'
+import ThemedView from '../components/ThemedView'
+import ThemedText from '../components/ThemedText'
+import ThemedButton from '../components/ThemedButton'
+import Spacer from '../components/Spacer'
 
 export default function Home() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>idk what to put here</Text>
+  const router = useRouter()
 
-      <Text style={styles.subtitle}>so here's something ig</Text>
+  return (
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.title}>idk what to put here</ThemedText>
+
+      <ThemedText style={styles.subtitle}>so here's something ig</ThemedText>
 
       <Image style={styles.meme} source={require('../assets/img/test.jpg')}/>
-
-      <Link href="/add_task" style={styles.subtitle}>About page</Link>
-    </View>
+      <Spacer height={15}/>
+      <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
+    </ThemedView>
   )
 }
 
