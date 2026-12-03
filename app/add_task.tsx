@@ -1,16 +1,14 @@
 import { Text, StyleSheet, View } from 'react-native'
 import { Link } from 'expo-router'
 
-export default class About {
-  render() {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.title}>Add task page</Text>
-        
-        <Link href="/" style={styles.subtitle}>Home page</Link>
-      </View>
-    )
-  }
+export default function About () {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Add task page</Text>
+      
+      <Link href="/" style={styles.subtitle}>Home page</Link>
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({

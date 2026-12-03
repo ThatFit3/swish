@@ -1,8 +1,7 @@
 import { Text, StyleSheet, View, useColorScheme } from 'react-native'
 import { Slot, Stack } from 'expo-router'
 
-export default class RootLayout {
-  render() {
+export default function RootLayout() {
     const colorScheme = useColorScheme()
     console.log(colorScheme)
 
@@ -15,7 +14,7 @@ export default class RootLayout {
             <Stack.Screen name='add_task' options={{title: "Add tasks"}}/>
         </Stack>
         )
-  }
+
 }
 
 const styles = StyleSheet.create({})
