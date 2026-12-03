@@ -1,18 +1,23 @@
 import { Text, StyleSheet, View, useColorScheme } from 'react-native'
 import { Slot, Stack } from 'expo-router'
+import {Colors} from '../constants/Colors'
+import { StatusBar } from 'expo-status-bar'
 
 export default function RootLayout() {
-    const colorScheme = useColorScheme()
-    console.log(colorScheme)
+    const colorScheme = useColorScheme() ?? 'light'
+    const theme = Colors[colorScheme] 
 
     return (
-        <Stack screenOptions={{
-            headerStyle: { backgroundColor: '#3d1010'},
-            headerTintColor: '#333'
-        }}>
-            <Stack.Screen name='index' options={{title: "Home"}}/>
-            <Stack.Screen name='add_task' options={{title: "Add tasks"}}/>
-        </Stack>
+        <>
+            <StatusBar style='auto'/>
+            <Stack screenOptions={{
+                headerStyle: { backgroundColor: theme.secondary},
+                headerTintColor: theme.text
+            }}>
+                <Stack.Screen name='index' options={{title: "Home"}}/>
+                <Stack.Screen name='add_task' options={{title: "Add tasks"}}/>
+            </Stack>
+        </>
         )
 
 }
