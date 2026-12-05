@@ -2,8 +2,6 @@ import { Button, ButtonProps, StyleProp, useColorScheme, ViewStyle } from 'react
 import Colors from '../constants/Colors'
 
 const ThemedButton = ({title , ...props}: ButtonProps) => {
-    // const colorScheme = useColorScheme() ?? 'light'
-    // const theme = Colors[colorScheme]
     return (
         <Button title={title} color={Colors.primary} {...props} />
     )
