@@ -17,7 +17,7 @@ export default function Home() {
       <TaskList />
       <Spacer height={20}/>
 
-      <InputField placeholder='test'/>
+      {/* <InputField placeholder='test'/> */}
 
       <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
     </ThemedView>

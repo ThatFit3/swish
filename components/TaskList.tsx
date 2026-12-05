@@ -2,16 +2,10 @@ import { View, Text } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import TaskInterface from '../constants/Structures'
 import TaskCard from './TaskCard'
+import { useTasks } from '../context/TaskContext'
 
 const TaskList = () => {
-    const [taskList, setTaskList] = useState<TaskInterface[]>([
-         { id: '1', title: 'Buy groceries', detail: 'grocery', status: false },
-         { id: '2', title: 'Finish report', detail: 'homnework', status: false },
-    ])
-
-    // useEffect(() => {
-        
-    // }, [])
+    const {taskList} = useTasks()
   return (
     <View>
         {taskList.map((task) =>(
