@@ -4,12 +4,12 @@ const Colors = {
 
     light:{
         secondary: '#90E0EF',
-        text: '#03045E'
+        text: '#000000'
     },
     
     dark:{
         secondary: '#03045E',
-        text: '#90E0EF'
+        text: '#ffffff'
     }
 
 }

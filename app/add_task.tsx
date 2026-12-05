@@ -4,6 +4,7 @@ import ThemedView from '../components/ThemedView'
 import ThemedText from '../components/ThemedText'
 import ThemedButton from '../components/ThemedButton'
 import Spacer from '../components/Spacer'
+import AddTaskForm from '../components/AddTaskForm'
 ThemedView
 
 export default function About () {
@@ -11,9 +12,7 @@ export default function About () {
 
   return (
     <ThemedView style={styles.container}>
-      <ThemedText>Add task page</ThemedText>
-      <Spacer/>
-      <ThemedButton title='Home' onPress={() => router.push('/')}/>
+      <AddTaskForm/>
     </ThemedView>
   )
 }

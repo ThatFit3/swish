@@ -13,7 +13,7 @@ const TaskCard = ({title, status, style} : TaskCardProps) => {
 
   return (
     <View style={[{
-        borderBlockColor: Colors.primary,
+        borderColor: Colors.primary,
         borderWidth: 2,
         padding: 5
     }, style]}>

@@ -6,6 +6,7 @@ import ThemedButton from '../components/ThemedButton'
 import Spacer from '../components/Spacer'
 import TaskCard from '../components/TaskCard'
 import TaskList from '../components/TaskList'
+import InputField from '../components/InputField'
 
 export default function Home() {
   const router = useRouter()
@@ -15,6 +16,8 @@ export default function Home() {
       
       <TaskList />
       <Spacer height={20}/>
+
+      <InputField placeholder='test'/>
 
       <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
     </ThemedView>
@@ -27,24 +30,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 40
+    padding: 10,
   },
-   
-  title:{
-    fontSize: 40,
-    fontWeight: 'bold',
-    textAlign: 'center'
-  },
-
-  subtitle:{
-    margin: 10,
-    fontSize: 20,
-    textAlign: 'center'
-  },
-
-  meme: {
-    width: '90%',
-    height: undefined,
-    aspectRatio: 745/644
-  }
 })
