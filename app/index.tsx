@@ -5,6 +5,7 @@ import ThemedText from '../components/ThemedText'
 import ThemedButton from '../components/ThemedButton'
 import Spacer from '../components/Spacer'
 import TaskCard from '../components/TaskCard'
+import TaskList from '../components/TaskList'
 
 export default function Home() {
   const router = useRouter()
@@ -12,7 +13,8 @@ export default function Home() {
   return (
     <ThemedView style={styles.container}>
       
-      <TaskCard>where the task will show</TaskCard>
+      <TaskList />
+      <Spacer height={20}/>
 
       <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
     </ThemedView>
