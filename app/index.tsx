@@ -15,9 +15,6 @@ export default function Home() {
     <ThemedView style={styles.container}>
       
       <TaskList />
-      <Spacer height={20}/>
-
-      {/* <InputField placeholder='test'/> */}
 
       <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
     </ThemedView>
@@ -28,7 +25,7 @@ export default function Home() {
 const styles = StyleSheet.create({
   container:{
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'stretch',
     justifyContent: 'center',
     padding: 10,
   },

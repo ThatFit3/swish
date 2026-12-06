@@ -9,7 +9,7 @@ const TaskList = () => {
   return (
     <View>
         {taskList.map((task) =>(
-            <TaskCard key={task.id} title={task.title} status={task.status}/>
+            <TaskCard key={task.id} title={task.title} status={task.status} detail={task.detail}/>
         ))}
     </View>
   )

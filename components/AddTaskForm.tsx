@@ -6,6 +6,8 @@ import { Controller, useForm } from 'react-hook-form';
 import InputField from './InputField';
 import { useTasks } from '../context/TaskContext';
 import { useRouter } from 'expo-router';
+import ThemedText from './ThemedText';
+import Spacer from './Spacer';
 
 type FormData = {
   title: string,
@@ -20,7 +22,6 @@ const AddTaskForm = () => {
   })
 
   const onSubmit = (data:FormData)  => {
-    // console.log(data)
     addTask({ title: data.title , detail: data.detail })
     reset()
     router.back()
@@ -40,7 +41,9 @@ const AddTaskForm = () => {
           />
         )}
       />
-      {errors.title && <Text>This field is required.</Text>}
+      <Spacer height={4}/>
+      {errors.title && <ThemedText>This field is required.</ThemedText>}
+      <Spacer height={10}/>
 
       <Controller
         control={control}
@@ -48,13 +51,15 @@ const AddTaskForm = () => {
         rules={{ required: true }}
         render={({ field: { onChange, value } }) => (
           <InputField
-            onChangeText={onChange}
-            value={value}
-            placeholder='Detail'
+          onChangeText={onChange}
+          value={value}
+          placeholder='Detail'
           />
         )}
       />
-      {errors.detail && <Text>This field is required.</Text>}
+      <Spacer height={4}/>
+      {errors.detail && <ThemedText>This field is required.</ThemedText>}
+      <Spacer height={10}/>
 
       <ThemedButton title="Submit" onPress={() => handleSubmit(onSubmit)()} />
     </ThemedView>

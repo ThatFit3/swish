@@ -14,11 +14,13 @@ const InputField = ({placeholder, style, ...props} : TextInputProps) => {
             borderWidth: 2,
             textDecorationColor: theme.text,
             minWidth: '60',
-            maxWidth: '100'
+            maxWidth: '100',
+            color: theme.text,
           }, style]}
           onChangeText={setTextInput}
           value={text}
           placeholder={placeholder}
+          placeholderTextColor={theme.placeholder}
           {...props}
         />
   )
