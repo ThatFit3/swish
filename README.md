@@ -4,7 +4,7 @@ a to-do list app that uses gesture-based navigation.
 Built with **React Native** for **[Phantom]**(https://phantom.hackclub.com), a [Hack Club](https://hackclub.com) Program
 
 
-> 🔰 This is my first React Native project, my main motivation of this project is to learn about React Native's architecture, syntaxes, features and environments
+> 🔰 This is my first React Native project, my main goal of this project is to learn about React Native's architecture, syntaxes, features and environments
 
 > ⚙️💦 THIS PROJECT IS STILL IN WIP (I dont really know how much effort I want to put into this)
 
