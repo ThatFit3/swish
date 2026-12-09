@@ -1,15 +1,15 @@
 const Colors = {
-    primary : '#00B4D8',
-    warning: '#d81d00',
+    primary : '#1B2A41',
+    warning: '#e7b780',
 
     light:{
-        secondary: '#90E0EF',
+        secondary: '#CCC9DC',
         text: '#000000',
         placeholder: '#00000075'
     },
     
     dark:{
-        secondary: '#03045E',
+        secondary: '#0C1821',
         text: '#ffffff',
         placeholder: '#ffffff75'
     }

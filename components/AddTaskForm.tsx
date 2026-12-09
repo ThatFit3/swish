@@ -28,7 +28,11 @@ const AddTaskForm = () => {
   };
 
   return (
-    <ThemedView>
+    <ThemedView
+    style={{
+      alignItems:'stretch',
+      width:'100%',
+    }}>
       <Controller
         control={control}
         name="title"
@@ -38,6 +42,7 @@ const AddTaskForm = () => {
             onChangeText={onChange}
             value={value}
             placeholder='Title'
+            style={{ width: '100%',}}
           />
         )}
       />

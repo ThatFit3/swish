@@ -1,13 +1,13 @@
 import { Text, useColorScheme, TextProps } from 'react-native'
 import Colors from '../constants/Colors'
+import { useTheme } from '../context/ThemeContext'
 
 const ThemedText = ({style, ...props}: TextProps) => {
-    const colorScheme = useColorScheme() ?? 'light'
-    const theme = Colors[colorScheme]
+    const {colors} = useTheme()
     return (
         <Text style={[
             {
-                color: theme.text
+                color: colors.text
             },
             style
         ]}

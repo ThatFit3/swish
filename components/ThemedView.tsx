@@ -1,14 +1,14 @@
 import { View, ViewProps, useColorScheme } from 'react-native'
 import Colors from '../constants/Colors'
+import { useTheme } from '../context/ThemeContext'
 
 const ThemedView = ({ style, ...props}: ViewProps) => {
-    const colorScheme = useColorScheme() ?? 'light'
-    const theme = Colors[colorScheme]
+    const {colors} = useTheme()
 
     return (
         <View style={[
             {
-                backgroundColor: theme.secondary,
+                backgroundColor: colors.secondary,
             },style,
         ]}
         {...props}/>

@@ -1,14 +1,9 @@
-import { Text, StyleSheet, View } from 'react-native'
-import { useRouter } from 'expo-router'
+import { StyleSheet } from 'react-native'
 import ThemedView from '../components/ThemedView'
-import ThemedText from '../components/ThemedText'
-import ThemedButton from '../components/ThemedButton'
-import Spacer from '../components/Spacer'
 import AddTaskForm from '../components/AddTaskForm'
 ThemedView
 
 export default function About () {
-  const router = useRouter()
 
   return (
     <ThemedView style={styles.container}>
@@ -22,9 +17,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 40
+    padding: 40,
+    alignContent: 'stretch'
   },
-   
+
   title:{
     fontSize: 40,
     fontWeight: 'bold',

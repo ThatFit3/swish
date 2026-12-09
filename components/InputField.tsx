@@ -13,8 +13,7 @@ const InputField = ({placeholder, style, ...props} : TextInputProps) => {
             borderColor: Colors.primary,
             borderWidth: 2,
             textDecorationColor: theme.text,
-            minWidth: '60',
-            maxWidth: '100',
+            minWidth: '100',
             color: theme.text,
           }, style]}
           onChangeText={setTextInput}
