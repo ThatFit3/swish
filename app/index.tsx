@@ -7,6 +7,7 @@ import Spacer from '../components/Spacer'
 import TaskCard from '../components/TaskCard'
 import TaskList from '../components/TaskList'
 import InputField from '../components/InputField'
+import ThemeChanger from '../components/ThemeChanger'
 
 export default function Home() {
   const router = useRouter()
@@ -17,6 +18,8 @@ export default function Home() {
       <TaskList />
 
       <ThemedButton title='Add task page' onPress={()=> router.push('/add_task')}/>
+
+      <ThemeChanger/>
     </ThemedView>
   )
 }

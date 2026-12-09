@@ -66,7 +66,7 @@ const AddTaskForm = () => {
       {errors.detail && <ThemedText>This field is required.</ThemedText>}
       <Spacer height={10}/>
 
-      <ThemedButton title="Submit" onPress={() => handleSubmit(onSubmit)()} />
+      <ThemedButton title="Add task" onPress={() => handleSubmit(onSubmit)()} />
     </ThemedView>
   );
 }

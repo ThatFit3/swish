@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { ColorSchemeName, useColorScheme } from "react-native";
 import Colors from "../constants/Colors";
 
-type ThemeName = "light" | "dark"
+export type ThemeName = "light" | "dark"
 
 interface ThemeContextProps {
     theme: ThemeName,
