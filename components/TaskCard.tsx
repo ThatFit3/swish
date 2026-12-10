@@ -137,4 +137,4 @@ const styles = StyleSheet.create({
 
 })
 
-export default TaskCard
+export default TaskCard// height can't use the native driver
