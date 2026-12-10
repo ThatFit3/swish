@@ -13,9 +13,8 @@ import { useTasks } from '../context/TaskContext';
 type TaskCardProps = TaskInterface & ViewProps
 
 const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
-  const {deleteTask} = useTasks()
+  const {deleteTask, updateStatus} = useTasks()
 
-  const [done, setDone] = useState(status);
   const [show, setShow] = useState(false)
   
   const doneAnim = useRef(new Animated.Value(status ? 1 : 0)).current
@@ -24,17 +23,17 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
 
   useEffect(() => {
     Animated.timing(doneAnim, {
-      toValue: done ? 1 : 0,
+      toValue: status ? 1 : 0,
       duration: 250,
       useNativeDriver: true,
     }).start()
-  }, [done])
+  }, [status])
 
   useEffect(() => {
     Animated.timing(expandAnim, {
       toValue: show ? 1 : 0,
       duration: 250,
-      useNativeDriver: false, // height can't use the native driver
+      useNativeDriver: false,
     }).start()
   }, [show])
 
@@ -75,7 +74,7 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
             }
           }>
             <ThemedText style={[
-              done && styles.done,
+              status && styles.done,
               
             ]}>
                 {title}
@@ -86,10 +85,9 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
             {flex: 1}
           }>
             <ThemedButton
-            title={done ? 'Undo' : 'Complete'}
-            onPress={() => {
-              setDone((prev) => !prev)
-            }}/>
+            title={status ? 'Undo' : 'Complete'}
+            onPress={() => updateStatus(id)}
+            />
           </ThemedView>
         </ThemedView>
 

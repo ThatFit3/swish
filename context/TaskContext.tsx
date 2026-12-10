@@ -5,8 +5,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 type TaskContextType = {
     taskList : TaskInterface[],
     addTask: (task: Omit<TaskInterface, 'id' | 'status'>) => void,
-    deleteTask: (idx: string) => void
-
+    deleteTask: (idx: string) => void,
+    updateStatus: (id: string) => void 
 }
 
 const TaskContext = createContext<TaskContextType | undefined>(undefined)
@@ -49,8 +49,14 @@ export const TaskProvider = ({ children } : { children : ReactNode}) => {
         setTaskList((prev) => prev.filter((task) => task.id !== id))
     }
 
+    const updateStatus = (id : string) => {
+        setTaskList((prev) => 
+            prev.map((task) => 
+                task.id === id ? {...task, status: !task.status} : task))
+    }
+
     return (
-        <TaskContext.Provider value={{ taskList, addTask, deleteTask }}>
+        <TaskContext.Provider value={{ taskList, addTask, deleteTask, updateStatus }}>
             {children}
         </TaskContext.Provider>
     )
