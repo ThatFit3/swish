@@ -4,7 +4,9 @@ import TaskInterface from "../constants/Structures"
 
 type TaskContextType = {
     taskList : TaskInterface[],
-    addTask: (task: Omit<TaskInterface, 'id' | 'status'>) => void
+    addTask: (task: Omit<TaskInterface, 'id' | 'status'>) => void,
+    deleteTask: (idx: string) => void
+
 }
 
 const TaskContext = createContext<TaskContextType | undefined>(undefined)
@@ -22,8 +24,12 @@ export const TaskProvider = ({ children } : { children : ReactNode}) => {
         ])
     }
 
+    const deleteTask = (id: string)=>{
+        setTaskList((prev) => prev.filter((task) => task.id !== id))
+    }
+
     return (
-        <TaskContext.Provider value={{ taskList, addTask }}>
+        <TaskContext.Provider value={{ taskList, addTask, deleteTask }}>
             {children}
         </TaskContext.Provider>
     )

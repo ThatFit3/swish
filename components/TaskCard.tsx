@@ -6,11 +6,15 @@ import ThemedText from './ThemedText';
 import ThemedButton from './ThemedButton';
 import TaskInterface from '../constants/Structures';
 import Spacer from './Spacer';
+import ThemedDangerButton from './ThemedDangerButton';
+import { useTasks } from '../context/TaskContext';
 
 
-type TaskCardProps = Omit<TaskInterface, 'id'> & ViewProps
+type TaskCardProps = TaskInterface & ViewProps
 
-const TaskCard = ({title, detail ,status, style} : TaskCardProps) => {
+const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
+  const {deleteTask} = useTasks()
+
   const [done, setDone] = useState(status);
   const [show, setShow] = useState(false)
   
@@ -101,6 +105,11 @@ const TaskCard = ({title, detail ,status, style} : TaskCardProps) => {
             <ThemedText>
               {detail}
             </ThemedText>
+            <ThemedView style={{
+              marginTop: 10
+            }}>
+              <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
+            </ThemedView>
           </ThemedView>
 
         </Animated.View>

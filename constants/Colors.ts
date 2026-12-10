@@ -1,6 +1,7 @@
 const Colors = {
     primary : '#1B2A41',
     warning: '#e7b780',
+    danger: '#ff5a5a',
 
     light:{
         secondary: '#CCC9DC',
