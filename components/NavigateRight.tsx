@@ -1,13 +1,9 @@
 import { Children, ReactNode } from 'react'
 import { View } from 'react-native'
 import { Directions, GestureDetector, useFlingGesture } from 'react-native-gesture-handler'
+import {NavComponentInterface} from '../constants/Structures'
 
-type NavigateRightProps = {
-    action: () => void,
-    children: ReactNode
-}
-
-const NavigateRight = ({action, children} : NavigateRightProps) => {
+const NavigateRight = ({action, children} : NavComponentInterface) => {
     const flingGesture = useFlingGesture({
         direction: Directions.LEFT,
         onActivate: action

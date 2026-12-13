@@ -10,7 +10,7 @@ export default function RootLayout() {
     return (
         <>
             <StatusBar style='auto'/>
-            <GestureHandlerRootView>
+            <GestureHandlerRootView style={{flex:1}}>
                 <ThemeProvider>
                     <TaskProvider>
                         <ThemedStack/>

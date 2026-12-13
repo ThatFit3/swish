@@ -1,14 +1,19 @@
 import { StyleSheet } from 'react-native'
 import ThemedView from '../components/ThemedView'
 import AddTaskForm from '../components/AddTaskForm'
+import NavigateLeft from '../components/NavigateLeft'
+import { useRouter } from 'expo-router'
 ThemedView
 
 export default function About () {
+  const router = useRouter()
 
   return (
-    <ThemedView style={styles.container}>
-      <AddTaskForm/>
-    </ThemedView>
+    <NavigateLeft action={() => router.back()}>
+      <ThemedView style={styles.container}>
+        <AddTaskForm/>
+      </ThemedView>
+    </NavigateLeft>
   )
 }
 
