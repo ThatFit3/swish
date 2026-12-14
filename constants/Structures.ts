@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { StyleSheet, ViewProps, ViewStyle } from "react-native";
 
 export default interface TaskInterface{
     id: string,
@@ -9,5 +10,5 @@ export default interface TaskInterface{
 
 export interface NavComponentInterface{
     action: () => void,
-    children: ReactNode,    
+    children: ReactNode,
 }

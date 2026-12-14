@@ -8,6 +8,7 @@ import TaskInterface from '../constants/Structures';
 import Spacer from './Spacer';
 import ThemedDangerButton from './ThemedDangerButton';
 import { useTasks } from '../context/TaskContext';
+import HoldHandler from './HoldHandler';
 
 
 type TaskCardProps = TaskInterface & ViewProps
@@ -50,69 +51,63 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
 
   return (
     <>
-      <Pressable style={[{
-        borderColor: Colors.primary,
-        borderWidth: 2,
-        borderRadius: 2,
-        padding: 5,
-        width: '100%',
-      }, style]}
-      onPress={() => setShow(prev => !prev)}>
-        <ThemedView style={[
-          {
-            flexDirection: 'row',
-            justifyContent: 'center',
-            paddingInline: 10,
-            borderColor: Colors.primary,
-          },
-          ]}>
-          <Animated.View style={
+      <HoldHandler action={()=> updateStatus(id)}>
+        <Pressable style={[{
+          borderColor: Colors.primary,
+          borderWidth: 2,
+          borderRadius: 2,
+          padding: 5,
+          width: '100%',
+        }, style]}
+        onPress={() => setShow(prev => !prev)}>
+          <ThemedView style={[
             {
-              flex: 2,
-              alignSelf: 'center',
-              opacity: titleOpacity
-            }
-          }>
-            <ThemedText style={[
-              status && styles.done,
-              
+              flexDirection: 'row',
+              justifyContent: 'center',
+              paddingInline: 10,
+              borderColor: Colors.primary,
+              padding: 5,
+            },
             ]}>
-                {title}
-            </ThemedText>
+            <Animated.View style={
+              {
+                flex: 2,
+                alignSelf: 'center',
+                opacity: titleOpacity
+              }
+            }>
+              <ThemedText style={[
+                status && styles.done,
+                
+              ]}>
+                  {title}
+              </ThemedText>
+            </Animated.View>
+          </ThemedView>
+
+          <Animated.View
+            style={{
+              height: detailHeight, opacity: expandAnim, overflow:'hidden'
+            }}
+          >
+            <ThemedView 
+              style={styles.detailContent}
+              onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
+            >
+              <ThemedText>
+                {detail}
+              </ThemedText>
+              <ThemedView style={{
+                marginTop: 10
+              }}>
+                <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
+              </ThemedView>
+            </ThemedView>
+
           </Animated.View>
 
-          <ThemedView style={
-            {flex: 1}
-          }>
-            <ThemedButton
-            title={status ? 'Undo' : 'Complete'}
-            onPress={() => updateStatus(id)}
-            />
-          </ThemedView>
-        </ThemedView>
-
-        <Animated.View
-          style={{
-            height: detailHeight, opacity: expandAnim, overflow:'hidden'
-          }}
-        >
-          <ThemedView 
-            style={styles.detailContent}
-            onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
-          >
-            <ThemedText>
-              {detail}
-            </ThemedText>
-            <ThemedView style={{
-              marginTop: 10
-            }}>
-              <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
-            </ThemedView>
-          </ThemedView>
-
-        </Animated.View>
-
-      </Pressable>
+        </Pressable>
+      </HoldHandler>
       <Spacer height={10}/>
     </>
   )
@@ -137,4 +132,4 @@ const styles = StyleSheet.create({
 
 })
 
-export default TaskCard// height can't use the native driver
+export default TaskCard
