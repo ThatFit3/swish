@@ -5,18 +5,15 @@ import ThemedStack from '../components/ThemedStack'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 export default function RootLayout() {
-    const {colors} = useTheme()
 
     return (
         <>
             <StatusBar style='auto'/>
-            <GestureHandlerRootView style={{flex:1}}>
-                <ThemeProvider>
+            <ThemeProvider>
                     <TaskProvider>
                         <ThemedStack/>
                     </TaskProvider>
-                </ThemeProvider>
-            </GestureHandlerRootView>
+            </ThemeProvider>
         </>
         )
 

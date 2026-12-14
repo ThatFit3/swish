@@ -6,13 +6,13 @@ const Colors = {
     light:{
         secondary: '#CCC9DC',
         text: '#000000',
-        placeholder: '#00000075'
+        placeholder: '#000000ce'
     },
     
     dark:{
         secondary: '#0C1821',
         text: '#ffffff',
-        placeholder: '#ffffff75'
+        placeholder: '#ffffffce'
     }
 
 }

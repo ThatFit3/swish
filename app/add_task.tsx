@@ -3,6 +3,7 @@ import ThemedView from '../components/ThemedView'
 import AddTaskForm from '../components/AddTaskForm'
 import NavigateLeft from '../components/NavigateLeft'
 import { useRouter } from 'expo-router'
+import ThemeChanger from '../components/ThemeChanger'
 ThemedView
 
 export default function About () {
@@ -13,6 +14,7 @@ export default function About () {
       <ThemedView style={styles.container}>
         <AddTaskForm/>
       </ThemedView>
+        <ThemeChanger/>
     </NavigateLeft>
   )
 }

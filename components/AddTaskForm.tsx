@@ -42,7 +42,7 @@ const AddTaskForm = () => {
             onChangeText={onChange}
             value={value}
             placeholder='Title'
-            style={{ width: '100%',}}
+            style={{ width: '100%'}}
           />
         )}
       />
