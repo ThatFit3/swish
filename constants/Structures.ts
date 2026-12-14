@@ -12,3 +12,9 @@ export interface NavComponentInterface{
     action: () => void,
     children: ReactNode,
 }
+
+export interface InteractComponentInterface{
+    action: () => void,
+    doWhile: (holding: boolean) => void,
+    children: ReactNode
+}

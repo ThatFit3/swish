@@ -7,7 +7,7 @@ import { useTasks } from '../context/TaskContext'
 const TaskList = () => {
     const {taskList} = useTasks()
   return (
-    <View>
+    <View style={{flex:1, alignItems:'center',justifyContent:'center'}}>
         {taskList.map((task) =>(
             <TaskCard key={task.id} id={task.id} title={task.title} status={task.status} detail={task.detail}/>
         ))}

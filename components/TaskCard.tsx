@@ -17,9 +17,11 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
   const {deleteTask, updateStatus} = useTasks()
 
   const [show, setShow] = useState(false)
+  const [hold, setHold] = useState(false)
   
   const doneAnim = useRef(new Animated.Value(status ? 1 : 0)).current
   const expandAnim = useRef(new Animated.Value(0)).current
+  const holdAnim = useRef(new Animated.Value(0)).current
   const [contentHeight, setContentHeight] = useState(0)
 
   useEffect(() => {
@@ -38,6 +40,22 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
     }).start()
   }, [show])
 
+  useEffect(() => {
+    if (!show) return
+
+    const timer = setTimeout(() => setShow(false), 10000)
+
+    return () => clearTimeout(timer)
+  }, [show])
+
+  useEffect(() => {
+    Animated.timing(holdAnim, {
+      toValue: hold ? 1 : 0,
+      duration: hold? 1000 : 200,
+      useNativeDriver: true,
+    }).start()
+  }, [hold])
+
   const titleOpacity = doneAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [1, 0.4],
@@ -48,65 +66,72 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
     outputRange: [0, contentHeight],
   })
 
+  const boxSize = holdAnim.interpolate({
+    inputRange: [0,1],
+    outputRange: [1, 1.1]
+  })
 
   return (
     <>
-      <HoldHandler action={()=> updateStatus(id)}>
-        <Pressable style={[{
-          borderColor: Colors.primary,
-          borderWidth: 2,
-          borderRadius: 2,
-          padding: 5,
-          width: '100%',
-        }, style]}
-        onPress={() => setShow(prev => !prev)}>
-          <ThemedView style={[
-            {
-              flexDirection: 'row',
-              justifyContent: 'center',
-              paddingInline: 10,
-              borderColor: Colors.primary,
-              padding: 5,
-            },
-            ]}>
-            <Animated.View style={
+      <HoldHandler doWhile={setHold} action={()=> updateStatus(id)}>
+        <Animated.View style={{ width: '80%', transform: [{ scale: boxSize }] }}>
+          <Pressable style={[{
+            borderColor: Colors.primary,
+            opacity: status ? 0.4 : 1,
+            borderWidth: 2,
+            borderRadius: 2,
+            padding: 5,
+            width: '100%',
+          }, style]}
+          onPress={() => setShow(prev => !prev)}>
+            <ThemedView style={[
               {
-                flex: 2,
-                alignSelf: 'center',
-                opacity: titleOpacity
-              }
-            }>
-              <ThemedText style={[
-                status && styles.done,
-                
+                flexDirection: 'row',
+                justifyContent: 'center',
+                paddingInline: 10,
+                borderColor: Colors.primary,
+                padding: 5,
+              },
               ]}>
-                  {title}
-              </ThemedText>
-            </Animated.View>
-          </ThemedView>
-
-          <Animated.View
-            style={{
-              height: detailHeight, opacity: expandAnim, overflow:'hidden'
-            }}
-          >
-            <ThemedView 
-              style={styles.detailContent}
-              onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
-            >
-              <ThemedText>
-                {detail}
-              </ThemedText>
-              <ThemedView style={{
-                marginTop: 10
-              }}>
-                <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
-              </ThemedView>
+              <Animated.View style={
+                {
+                  flex: 2,
+                  alignSelf: 'center',
+                  opacity: titleOpacity,
+                }
+              }>
+                <ThemedText style={[
+                  status && styles.done,
+                  
+                ]}>
+                    {title}
+                </ThemedText>
+              </Animated.View>
             </ThemedView>
 
-          </Animated.View>
+            <Animated.View
+              style={{
+                height: detailHeight, opacity: 1, overflow:'hidden'
+              }}
+            >
+              <ThemedView 
+                style={styles.detailContent}
+                onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
+              >
+                <ThemedText>
+                  {detail}
+                </ThemedText>
+                <ThemedView style={{
+                  marginTop: 10
+                }}>
+                  <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
+                </ThemedView>
+              </ThemedView>
 
-        </Pressable>
+            </Animated.View>
+
+          </Pressable>
+        </Animated.View>
       </HoldHandler>
       <Spacer height={10}/>
     </>
@@ -128,6 +153,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderTopWidth: 2,
     borderColor: Colors.primary,
+    opacity: 1
   },
 
 })

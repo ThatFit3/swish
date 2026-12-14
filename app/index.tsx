@@ -11,9 +11,7 @@ export default function Home() {
   return (
       <NavigateRight action={() => router.push('/add_task')}>
         <ThemedView style={styles.container}>
-          
           <TaskList />
-
           <ThemeChanger/>
         </ThemedView>
       </NavigateRight>

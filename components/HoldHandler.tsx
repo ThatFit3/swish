@@ -1,14 +1,13 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import { NavComponentInterface } from '../constants/Structures'
-import { GestureDetector, useLongPressGesture, useTapGesture } from 'react-native-gesture-handler'
-import ThemedView from './ThemedView'
+import { InteractComponentInterface } from '../constants/Structures'
+import { GestureDetector, useLongPressGesture } from 'react-native-gesture-handler'
 
 
-const HoldHandler = ({action, children}: NavComponentInterface) => {
+const HoldHandler = ({action, doWhile,children}: InteractComponentInterface) => {
     const holdGesture = useLongPressGesture({
-        onDeactivate: action,
-        minDuration: 2000
+        onBegin:() => doWhile(true),
+        onActivate: () => action(),
+        onFinalize: () => doWhile(false),
+        minDuration: 1000
     })
 
   return (
