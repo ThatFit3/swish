@@ -51,7 +51,7 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
   useEffect(() => {
     Animated.timing(holdAnim, {
       toValue: hold ? 1 : 0,
-      duration: hold? 1000 : 200,
+      duration: hold? 500 : 200,
       useNativeDriver: true,
     }).start()
   }, [hold])

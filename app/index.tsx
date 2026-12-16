@@ -4,16 +4,19 @@ import ThemedView from '../components/ThemedView'
 import TaskList from '../components/TaskList'
 import ThemeChanger from '../components/ThemeChanger'
 import NavigateRight from '../components/NavigateRight'
+import NavigateDown from '../components/NavigateDown'
 
 export default function Home() {
   const router = useRouter()
 
   return (
       <NavigateRight action={() => router.push('/add_task')}>
-        <ThemedView style={styles.container}>
-          <TaskList />
-          <ThemeChanger/>
-        </ThemedView>
+        <NavigateDown>
+          <ThemedView style={styles.container}>
+            <TaskList />
+            <ThemeChanger/>
+          </ThemedView>
+        </NavigateDown>
       </NavigateRight>
   )
 }

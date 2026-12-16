@@ -7,7 +7,7 @@ const HoldHandler = ({action, doWhile,children}: InteractComponentInterface) => 
         onBegin:() => doWhile(true),
         onActivate: () => action(),
         onFinalize: () => doWhile(false),
-        minDuration: 1000
+        minDuration: 500
     })
 
   return (
