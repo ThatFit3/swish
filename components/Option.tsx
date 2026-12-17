@@ -6,18 +6,20 @@ import { useTheme } from '../context/ThemeContext'
 import ThemedText from './ThemedText'
 import ThemedDangerButton from './ThemedDangerButton'
 import { useTasks } from '../context/TaskContext'
+import DeleteAllTaskButton from './DeleteAllTaskButton'
+
 
 const Option = () => {
     const {colors} = useTheme()
-    const {deleteAllTask} = useTasks()
 
   return (
     <ThemedView style={{
         borderColor: colors.border,
-        borderTopWidth: 0.5,
+        borderWidth: 0.5,
         padding: 20,
         paddingTop: 10,
     }}>
+        <DeleteAllTaskButton/>
         <View style={{
             flexDirection: 'row',
             justifyContent: 'space-between'
@@ -25,7 +27,6 @@ const Option = () => {
             <ThemedText style={{alignSelf:'center'}}>Color Theme</ThemedText>
             <ThemeChanger/>
         </View>
-        <ThemedDangerButton title='DELETE ALL TASK' onPress={() => deleteAllTask()}/>
     </ThemedView>
   )
 }
