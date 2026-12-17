@@ -14,7 +14,6 @@ export default function Home() {
         <NavigateDown>
           <ThemedView style={styles.container}>
             <TaskList />
-            <ThemeChanger/>
           </ThemedView>
         </NavigateDown>
       </NavigateRight>

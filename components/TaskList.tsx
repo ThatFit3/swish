@@ -1,17 +1,30 @@
-import { View, Text } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import TaskInterface from '../constants/Structures'
 import TaskCard from './TaskCard'
 import { useTasks } from '../context/TaskContext'
+import ThemedText from './ThemedText'
 
 const TaskList = () => {
     const {taskList} = useTasks()
   return (
-    <View style={{flex:1, alignItems:'center',justifyContent:'center'}}>
-        {taskList.map((task) =>(
-            <TaskCard key={task.id} id={task.id} title={task.title} status={task.status} detail={task.detail}/>
-        ))}
-    </View>
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexGrow: 1,
+      }}>
+      {taskList.length === 0 ? <ThemedText>ADD NEW TASK BY SWIPING LEFT &lt;----</ThemedText>:taskList.map((task) => (
+        <TaskCard
+          key={task.id}
+          id={task.id}
+          title={task.title}
+          status={task.status}
+          detail={task.detail}
+        />
+      ))}
+    </ScrollView>
   )
 }
 

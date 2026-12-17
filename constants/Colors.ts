@@ -7,14 +7,16 @@ const Colors = {
         secondary: '#CCC9DC',
         text: '#000000',
         placeholder: '#000000ce',
-        overlay: '#ffffffce'
+        overlay: '#ffffff50',
+        border: '#000000ce'
     },
     
     dark:{
         secondary: '#0C1821',
         text: '#ffffff',
         placeholder: '#ffffffce',
-        overlay: '#000000ce'
+        overlay: '#00000050',
+        border: '#ffffffce'
     }
 
 }

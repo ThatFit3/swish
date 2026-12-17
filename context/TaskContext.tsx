@@ -6,15 +6,11 @@ type TaskContextType = {
     taskList : TaskInterface[],
     addTask: (task: Omit<TaskInterface, 'id' | 'status'>) => void,
     deleteTask: (idx: string) => void,
-    updateStatus: (id: string) => void 
+    updateStatus: (id: string) => void,
+    deleteAllTask: () => void
 }
 
 const TaskContext = createContext<TaskContextType | undefined>(undefined)
-
-const defaultTasks: TaskInterface[] = [
-    { id: '1', title: 'Buy groceries', detail: 'grocery', status: false },
-    { id: '2', title: 'Finish report', detail: 'homework', status: false },
-]
 
 export const TaskProvider = ({ children } : { children : ReactNode}) => {
     const [taskList, setTaskList] = useState<TaskInterface[]>([])
@@ -24,7 +20,7 @@ export const TaskProvider = ({ children } : { children : ReactNode}) => {
         (async () => {
             try {
                 const stored = await AsyncStorage.getItem('tasks_list')
-                setTaskList(stored? JSON.parse(stored) : defaultTasks)
+                setTaskList(stored? JSON.parse(stored) : [])
             } catch (e){
                 console.log(`Error: ${e}`)                
             }finally{
@@ -54,9 +50,13 @@ export const TaskProvider = ({ children } : { children : ReactNode}) => {
             prev.map((task) => 
                 task.id === id ? {...task, status: !task.status} : task))
     }
+    
+    const deleteAllTask = () => {
+        setTaskList([])
+    }
 
     return (
-        <TaskContext.Provider value={{ taskList, addTask, deleteTask, updateStatus }}>
+        <TaskContext.Provider value={{ taskList, addTask, deleteTask, updateStatus, deleteAllTask }}>
             {children}
         </TaskContext.Provider>
     )
