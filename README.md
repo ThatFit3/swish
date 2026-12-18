@@ -28,7 +28,6 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
 | Swipe Left                | Go to Add_task page               |
 | Swipe Right               | Go to back to home page           |
 | Swipe Down                | Open option menu                  |
-|---------------------------|-----------------------------------|
 
 
 
