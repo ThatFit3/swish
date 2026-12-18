@@ -4,6 +4,10 @@ a to-do list app that uses gesture-based navigation.
 
 Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [Hack Club](https://hackclub.com) Program
 
+<p align='center'>
+    <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+    <img src="https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=FFFFFF" />   
+</p>
 
 > 🔰 This is my first React Native project, my main goal of this project is to learn about React Native's architecture, syntaxes, features and environments
 
@@ -16,11 +20,6 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
 - **Persistant storage**
 - **Light and Dark mode**
 
-## Tech Stack
-<p align='center'>
-    <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-    <img src="https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=FFFFFF" />   
-</p>
 
 ## Prerequisites
 - [Node.js](https://nodejs.org/) (**v24** or newer)
@@ -69,4 +68,4 @@ Thank you to:
 - [**Phantom**](https://phantom.hackclub.com) Program for giving me the motivation to start this project
 - [**Net Ninja**](https://www.youtube.com/@NetNinja) for the [React Native Course](https://youtube.com/playlist?list=PL4cUxeGkcC9hNTz3sxqGTfxAwU-DIHJd2&si=pZH8gFSjQ-NfslWr)
 
-Aku nk nguupiiiiii
+_Aku nk nguupiiiiii_
