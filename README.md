@@ -21,6 +21,17 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
 - **Light and Dark mode**
 
 
+## Gesture Navigation
+
+| Gesture                   | Function                          |
+|---------------------------|-----------------------------------|
+| Swipe Left                | Go to Add_task page               |
+| Swipe Right               | Go to back to home page           |
+| Swipe Down                | Open option menu                  |
+|---------------------------|-----------------------------------|
+
+
+
 ## Prerequisites
 - [Node.js](https://nodejs.org/) (**v24** or newer)
 - npm or yarn
