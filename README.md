@@ -17,15 +17,15 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
 - **Light and Dark mode**
 
 ## Tech Stack
-- ![React Native]({https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB})
-- ![Expo]({https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=white})
+- ![image]({https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB})
+- ![image]({https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=white})
 
-### Prerequisites
+## Prerequisites
 - [Node.js](https://nodejs.org/) (**v24** or newer)
 - npm or yarn
 - [Expo Go](https://expo.dev/go) app on your phone
 
-### Installation
+## Installation
  
 ```bash
 # Clone the repository
@@ -38,7 +38,7 @@ cd swish
 npm install
 ```
  
-### Running the app
+## Running the app
  
 ```bash
 npx expo start 
@@ -47,10 +47,17 @@ npx expo start
 Then scan the QR code with Expo Go (Android) or the Camera app (iOS)
 
 
-## Project Structure
+## Project Structure (directories)
 
 ```
+/app                        <---- App pages 
+    /_layout                <---- App root
 
+/components                 <---- App component
+
+/constant                   <---- Constant of the app (color scheme and data structure)
+
+/context                    <---- Context of the app
 ```
 
 ## Acknowledgements
