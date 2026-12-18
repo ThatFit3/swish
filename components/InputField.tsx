@@ -1,25 +1,25 @@
 import { TextInput, TextInputProps, useColorScheme } from 'react-native'
 import React, { useState } from 'react'
 import Colors from '../constants/Colors'
+import { useTheme } from '../context/ThemeContext'
 
 const InputField = ({placeholder, style, ...props} : TextInputProps) => {
     const [text, setTextInput] = useState("")
-    const colorScheme = useColorScheme() ?? 'light'
-    const theme = Colors[colorScheme]
+    const {colors} = useTheme()
 
   return (
     <TextInput
           style={[{
-            borderColor: Colors.primary,
+            borderColor: colors.primary,
             borderWidth: 2,
-            textDecorationColor: theme.text,
+            textDecorationColor: colors.text,
             minWidth: '100',
-            color: theme.text,
+            color: colors.text,
           }, style]}
           onChangeText={setTextInput}
           value={text}
           placeholder={placeholder}
-          placeholderTextColor={theme.placeholder}
+          placeholderTextColor={colors.placeholder}
           {...props}
         />
   )

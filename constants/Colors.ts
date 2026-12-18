@@ -1,9 +1,9 @@
 const Colors = {
-    primary : '#1B2A41',
     warning: '#e7b780',
     danger: '#ff5a5a',
-
+    
     light:{
+        primary : '#1B2A41',
         secondary: '#CCC9DC',
         text: '#000000',
         placeholder: '#000000ce',
@@ -12,6 +12,7 @@ const Colors = {
     },
     
     dark:{
+        primary: '#324A5F',
         secondary: '#0C1821',
         text: '#ffffff',
         placeholder: '#ffffffce',

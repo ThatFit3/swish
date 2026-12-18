@@ -9,12 +9,14 @@ import Spacer from './Spacer';
 import ThemedDangerButton from './ThemedDangerButton';
 import { useTasks } from '../context/TaskContext';
 import HoldHandler from './HoldHandler';
+import { useTheme } from '../context/ThemeContext';
 
 
 type TaskCardProps = TaskInterface & ViewProps
 
 const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
   const {deleteTask, updateStatus} = useTasks()
+  const {colors} = useTheme()
 
   const [show, setShow] = useState(false)
   const [hold, setHold] = useState(false)
@@ -71,13 +73,18 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
     outputRange: [1, 1.1]
   })
 
+  const cardOpacity = doneAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0.4],
+  })
+
   return (
     <>
       <HoldHandler doWhile={setHold} action={()=> updateStatus(id)}>
-        <Animated.View style={{ width: '80%', transform: [{ scale: boxSize }] }}>
+        <Animated.View style={{ width: '80%', opacity: cardOpacity, transform: [{ scale: boxSize }] }}>
           <Pressable style={[{
-            borderColor: Colors.primary,
-            opacity: status ? 0.4 : 1,
+            borderColor: colors.primary,
+            // opacity: status ? 0.4 : 1,
             borderWidth: 2,
             borderRadius: 2,
             padding: 5,
@@ -89,7 +96,7 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
                 flexDirection: 'row',
                 justifyContent: 'center',
                 paddingInline: 10,
-                borderColor: Colors.primary,
+                borderColor: 'transparent',
                 padding: 5,
               },
               ]}>
@@ -97,7 +104,6 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
                 {
                   flex: 2,
                   alignSelf: 'center',
-                  opacity: titleOpacity,
                 }
               }>
                 <ThemedText style={[
@@ -115,14 +121,15 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
               }}
             >
               <ThemedView 
-                style={styles.detailContent}
+                style={[styles.detailContent, {borderColor: colors.primary}]}
                 onLayout={e => setContentHeight(e.nativeEvent.layout.height)}
               >
                 <ThemedText>
                   {detail}
                 </ThemedText>
                 <ThemedView style={{
-                  marginTop: 10
+                  marginTop: 10,
+                  backgroundColor: 'transparent'
                 }}>
                   <ThemedDangerButton title='DELETE' onPress={() => deleteTask(id)}/>
                 </ThemedView>
@@ -141,7 +148,6 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
 const styles = StyleSheet.create({
   done: {
     textDecorationLine: 'line-through',
-    opacity: 0.4,
   },
 
   detailContent: {
@@ -152,7 +158,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
     padding: 10,
     borderTopWidth: 2,
-    borderColor: Colors.primary,
     opacity: 1
   },
 

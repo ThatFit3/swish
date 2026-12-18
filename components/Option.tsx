@@ -14,7 +14,7 @@ const Option = () => {
 
   return (
     <ThemedView style={{
-        borderColor: colors.border,
+        borderColor: colors.primary,
         borderWidth: 0.5,
         padding: 20,
         paddingTop: 10,
@@ -24,7 +24,7 @@ const Option = () => {
             flexDirection: 'row',
             justifyContent: 'space-between'
         }}>
-            <ThemedText style={{alignSelf:'center'}}>Color Theme</ThemedText>
+            <ThemedText style={{alignSelf:'center'}}>Dark mode?</ThemedText>
             <ThemeChanger/>
         </View>
     </ThemedView>
