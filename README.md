@@ -68,11 +68,11 @@ Then scan the QR code with Expo Go (Android) or the Camera app (iOS)
 
 ### Add task page
 
-![Screenshot of add task page](assets/demo/addtask_image.jpg)
+<img src='assets/demo/addtask_image.jpg' width='300'/>
 
 ### Option overlay
 
-![Screenshot of option overlay](assets/demo/option_image.jpg)
+<img src='assets/demo/option_image.jpg' width='450'/>
 
 ## Acknowledgements
 
