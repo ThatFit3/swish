@@ -58,11 +58,6 @@ const TaskCard = ({id,title, detail ,status, style} : TaskCardProps) => {
     }).start()
   }, [hold])
 
-  const titleOpacity = doneAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 0.4],
-  })
-
   const detailHeight = expandAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [0, contentHeight],

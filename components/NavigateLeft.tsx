@@ -6,6 +6,7 @@ import { Directions, GestureDetector, useFlingGesture } from 'react-native-gestu
 const NavigateLeft = ({action, children}: NavComponentInterface) => {
     const flingGesture = useFlingGesture({
         direction: Directions.RIGHT,
+        runOnJS: true,
         onActivate: action
     })
 

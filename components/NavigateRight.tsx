@@ -6,6 +6,7 @@ import {NavComponentInterface} from '../constants/Structures'
 const NavigateRight = ({action, children} : NavComponentInterface) => {
     const flingGesture = useFlingGesture({
         direction: Directions.LEFT,
+        runOnJS: true,
         onActivate: action
     })
 

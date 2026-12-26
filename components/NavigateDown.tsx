@@ -32,6 +32,7 @@ const NavigateDown = ({children}: NavDownProps) => {
 
   const flingGesture = useFlingGesture({
       direction: Directions.DOWN,
+      runOnJS: true,
       onActivate: () => setDisplayOption(true),
   })
 

@@ -4,6 +4,7 @@ a to-do list app that uses gesture-based navigation.
 
 Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [Hack Club](https://hackclub.com) Program
 
+<p align='center'>**The tech stack**</p>
 <p align='center'>
     <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
     <img src="https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=FFFFFF" />   
@@ -28,6 +29,8 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
 | Swipe Left                | Go to Add_task page               |
 | Swipe Right               | Go to back to home page           |
 | Swipe Down                | Open option menu                  |
+| Hold taskcard             | Mark as done                      |
+| Tap taskcard              | View details                      |
 
 
 
@@ -57,19 +60,19 @@ npx expo start
 
 Then scan the QR code with Expo Go (Android) or the Camera app (iOS)
 
+## Screenshots
 
-## Project Structure (directories)
+### Home page
 
-```
-/app                        <---- App pages 
-    /_layout                <---- App root
+![Screenshot of homepage](assets/demo/homepage_image.jpg)
 
-/components                 <---- App component
+### Add task page
 
-/constant                   <---- Constant of the app (color scheme and data structure)
+![Screenshot of add task page](assets/demo/addtask_image.jpg)
 
-/context                    <---- Context of the app
-```
+### Option overlay
+
+![Screenshot of option overlay](assets/demo/option_image.jpg)
 
 ## Acknowledgements
 
