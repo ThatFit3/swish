@@ -10,7 +10,7 @@ Built with **React Native** for [**Phantom**](https://phantom.hackclub.com), a [
     <img src="https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=FFFFFF" />   
 </p>
 
-> 🔰 This is my first React Native project, my main goal of this project is to learn about React Native's architecture, syntaxes, features and environments
+> **P/s:** 🔰 This is my first React Native project, my main goal of this project is to learn about React Native's architecture, syntaxes, features and environments
 
 
 ## Features:
